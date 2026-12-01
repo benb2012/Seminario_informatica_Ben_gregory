@@ -1,16 +1,88 @@
-# interface.py
+import customtkinter as ctk    
 
-# TODO: Importar Tkinter.
+ctk.set_appearance_mode("dark")
+
+class Aplicativo(ctk.CTk):
+
+    def __init__(self):
+        super().__init__()
+
+        self.title("ZAPPER - Music Player")
+        self.geometry("1000x700")
+
+        #Frame principal do aplicativo
+        self.frame_principal = ctk.CTkFrame(self)
+
+        self.frame_principal.pack(
+            fill="both",
+            expand=True,
+            padx=20,
+            pady=20
+        )
+
+        #Frame lateral esquerdo
+        self.frame_lateral = ctk.CTkFrame(self.frame_principal, width=200)
+
+        self.frame_lateral.pack(
+            side="left",
+            fill="y",
+            padx=10,
+            pady=10
+        )
+
+        #Frame Cenral
+        self.frame_central = ctk.CTkFrame(self.frame_principal)
+
+        self.frame_central.pack(
+            side="right",
+            expand=True,
+            fill="both",
+            padx=10,
+            pady=10
+        )
+
+        #Frame central - cabeçalho
+        self.frame_cabeçalho = ctk.CTkFrame(self.frame_central, height=100)
+
+        self.frame_cabeçalho.pack(
+            side="top",
+            expand=True,
+            fill="both",
+            padx=10,
+            pady=10
+        )
+
+        #Frame central - Musica atual
+        self.frame_musica_atual = ctk.CTkFrame(self.frame_central, height=300)
+
+        self.frame_musica_atual.pack(
+            side="top",
+            expand=True,
+            fill="both",
+            padx=10,
+            pady=10
+        )
+
+        #Frame central - Biblioteca de músicas
+
+        self.frame_biblioteca_musical = ctk.CTkFrame(self.frame_central, height=100)
+
+        self.frame_biblioteca_musical.pack(
+            side="top",
+            expand=True,
+            fill="both",
+            padx=10,
+            pady=10
+        )
+        
 
 
-# TODO: Criar a função responsável por montar a interface.
+
+janela = Aplicativo()
+janela.mainloop()
 
 
-# TODO: Criar a janela principal.
-# TODO: Configurar o título e o tamanho da janela.
 
-
-# TODO: Criar a lista visual de músicas.
 
 
 # TODO: Criar os botões:
@@ -27,5 +99,3 @@
 
 # TODO: Associar cada botão à função correspondente.
 
-
-# TODO: Iniciar o funcionamento da janela.
