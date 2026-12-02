@@ -20,6 +20,16 @@ class Aplicativo(ctk.CTk):
             pady=20
         )
 
+        #Frame principal - Rodape do reprodutor
+        self.frame_rodape = ctk.CTkFrame(self.frame_principal, height=200)
+
+        self.frame_rodape.pack(
+            side="bottom",
+            fill="x",
+            padx=10,
+            pady=10
+        )
+        
         #Frame lateral esquerdo
         self.frame_lateral = ctk.CTkFrame(self.frame_principal, width=200)
 
@@ -46,8 +56,7 @@ class Aplicativo(ctk.CTk):
 
         self.frame_cabeçalho.pack(
             side="top",
-            expand=True,
-            fill="both",
+            fill="x",
             padx=10,
             pady=10
         )
@@ -69,13 +78,39 @@ class Aplicativo(ctk.CTk):
 
         self.frame_biblioteca_musical.pack(
             side="top",
-            expand=True,
-            fill="both",
+            fill="x",
             padx=10,
             pady=10
         )
-        
 
+        #------------------------------------------------------------------------------------------------------------
+        #CONFIGURAÇÕES DO CABEÇALHO
+
+        self.titulo_cabeçalho = ctk.CTkLabel(
+            self.frame_cabeçalho,
+            text="Minha Biblioteca",
+            font=("Arial", 26, "bold"),
+            text_color="#FFFFFF"                    
+        )
+
+        self.titulo_cabeçalho.pack(
+            side="left",
+            padx=20,
+            pady=10
+        )
+
+        self.pesquisa_cabeçalho = ctk.CTkEntry(
+            self.frame_cabeçalho,
+            placeholder_text="Pesquisar músicas...",
+            width=300,
+            height=40
+        )
+
+        self.pesquisa_cabeçalho.pack(
+            side="right",
+            padx=20,
+            pady=10
+        )
 
 
 janela = Aplicativo()
