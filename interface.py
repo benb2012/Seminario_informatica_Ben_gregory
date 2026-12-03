@@ -30,6 +30,9 @@ class Aplicativo(ctk.CTk):
             pady=10
         )
         
+        #-----------------------------------------------------------------------------------
+        #CONFIGURAÇÕES DA ABA LATERAL
+        
         #Frame lateral esquerdo
         self.frame_lateral = ctk.CTkFrame(self.frame_principal, width=200)
 
@@ -39,6 +42,88 @@ class Aplicativo(ctk.CTk):
             padx=10,
             pady=10
         )
+
+        self.logo = ctk.CTkLabel(
+            self.frame_lateral,
+            text="ZAPPER",
+            font=("Arial", 26, "bold"),
+            text_color="#8B5CF6"
+        )
+
+        self.logo.pack(
+            side="top",
+            pady=30
+        )
+
+        self.botao_inicio = ctk.CTkButton(
+            self.frame_lateral,
+            text="Início",
+            height=30,
+            anchor="w",
+            fg_color="#302442",
+            hover_color="#493461",
+            text_color="#FFFFFF",
+            corner_radius=10
+        )
+
+        self.botao_inicio.pack(
+            fill="x",
+            padx=12,
+            pady=5
+        )
+
+        self.botao_biblioteca = ctk.CTkButton(
+            self.frame_lateral,
+            text="Biblioteca",
+            height=30,
+            anchor="w",
+            fg_color="#302442",
+            hover_color="#493461",
+            text_color="#FFFFFF",
+            corner_radius=10
+        )
+        
+        self.botao_biblioteca.pack(
+            fill="x",
+            padx=12,
+            pady=5
+        )
+
+        self.botao_playlists = ctk.CTkButton(
+            self.frame_lateral,
+            text="playlist",
+            height=30,
+            anchor="w",
+            fg_color="#302442",
+            hover_color="#493461",
+            text_color="#FFFFFF",
+            corner_radius=10
+        )
+
+        self.botao_playlists.pack(
+            fill="x",
+            padx=12,
+            pady=5
+        )
+
+        self.botao_favoritas = ctk.CTkButton(
+            self.frame_lateral,
+            text="Vavoritos",
+            height=30,
+            anchor="w",
+            fg_color="#302442",
+            hover_color="#493461",
+            text_color="#FFFFFF",
+            corner_radius=10
+        )
+        self.botao_favoritas.pack(
+            fill="x",
+            padx=10,
+            pady=5
+        )
+
+        #-----------------------------------------------------------------------------------
+        #CONFIGURAÇÕES DO FRAME CENTRAL
 
         #Frame Cenral
         self.frame_central = ctk.CTkFrame(self.frame_principal)
@@ -61,6 +146,8 @@ class Aplicativo(ctk.CTk):
             pady=10
         )
 
+        #-----------------------------------------------------------------------------------------------------
+        #CONFIGURAÇÕES DA ÁREA DE REPRODUÇÃO
         #Frame central - Musica atual
         self.frame_musica_atual = ctk.CTkFrame(self.frame_central, height=300)
 
@@ -71,6 +158,69 @@ class Aplicativo(ctk.CTk):
             padx=10,
             pady=10
         )
+
+        self.rotulo_tocando = ctk.CTkLabel(
+            self.frame_musica_atual,
+            text="REPRODUZINDO AGORA",
+            font=("Arial", 16, "bold"),
+            text_color="#8B5CF6"
+        )
+
+        self.rotulo_tocando.pack(
+            side="top",
+            pady=15
+        )
+
+        self.frame_capa = ctk.CTkFrame(
+            self.frame_musica_atual,
+            width=200,
+            height=200,
+            fg_color="#302442",
+            corner_radius=20
+        )
+
+        self.frame_capa.pack(
+            side="top",
+            pady=10
+        )
+
+        self.frame_capa.pack_propagate(False)
+
+        self.simbolo_capa = ctk.CTkLabel(
+            self.frame_capa,
+            text="♫",
+            font=("Courier", 80),
+            text_color="#A78BFA"
+        )
+
+        self.simbolo_capa.pack(
+            expand=True
+        )
+
+        self.nome_musica = ctk.CTkLabel(
+            self.frame_musica_atual,
+            text="Nenhuma música selecionada",
+            font=("Arial", 26, "bold"),
+            text_color="#8B5CF6"
+        )
+
+        self.nome_musica.pack(
+            side="top",
+            pady=10
+        )
+
+        self.nome_artista = ctk.CTkLabel(
+            self.frame_musica_atual,
+            text="Artista não registrado",
+            font=("Arial", 18, "bold"),
+            text_color="#8B5CF6"
+        )
+
+        self.nome_artista.pack(
+            side="top",
+            pady=10
+        )
+
 
         #Frame central - Biblioteca de músicas
 
@@ -112,13 +262,27 @@ class Aplicativo(ctk.CTk):
             pady=10
         )
 
+        self.botao_adicionar = ctk.CTkButton(
+            self.frame_cabeçalho,
+            text="Adicionar música.",
+            width=150,
+            height=40,
+            fg_color="#8B5CF6",
+            hover_color="#7C3AED",
+            corner_radius=10
+        )
+
+        self.botao_adicionar.pack(
+            side="right",
+            padx=10,
+            pady=10
+        )
+
+
+
 
 janela = Aplicativo()
 janela.mainloop()
-
-
-
-
 
 # TODO: Criar os botões:
 # - Adicionar música
@@ -133,4 +297,3 @@ janela.mainloop()
 
 
 # TODO: Associar cada botão à função correspondente.
-
