@@ -29,3 +29,16 @@ Desenvolver uma aplicação funcional, simples e intuitiva, aplicando conceitos 
 
 ## Funcionamento
 O usuário poderá adicionar arquivos de mídia presentes em seu computador, organizá-los em uma lista e controlar sua reprodução por meio da interface gráfica. A lista de reprodução poderá ser armazenada localmente para preservar sua organização entre diferentes execuções do programa.
+
+
+# Reprodutor Musical
+
+
+
+## Instalação
+1. Clone ou baixe o repositório.
+2. Execute configurar.bat.(rode <>   .\configurar.bat   <> no terminal do projeto)
+3. Aguarde a instalação das dependências.
+
+## Execução
+Execute main.py para abrir o reprodutor.
