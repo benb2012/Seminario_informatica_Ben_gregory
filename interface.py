@@ -1,17 +1,12 @@
 import customtkinter as ctk
 from tkinter import filedialog
 import os
-from mutagen import File
+import reproducao
+import persistencia
 
 # O Pygame será opcional.
 # Assim, o programa não fecha se ele não estiver instalado.
-try:
-    import pygame
-    pygame.mixer.init()
-    AUDIO_DISPONIVEL = True
-except Exception:
-    pygame = None
-    AUDIO_DISPONIVEL = False
+AUDIO_DISPONIVEL = True
 
 ctk.set_appearance_mode("dark")
 
@@ -26,7 +21,7 @@ class Aplicativo(ctk.CTk):
         self.minsize(800, 550)
 
         # VARIÁVEIS DO PROGRAMA
-        self.musicas = []
+        self.musicas = persistencia.carregar_musicas()
         self.indice_atual = -1
         self.pausada = False
         self.audio_disponivel = AUDIO_DISPONIVEL
@@ -313,7 +308,7 @@ class Aplicativo(ctk.CTk):
         arquivos = filedialog.askopenfilenames(
             title="Escolha suas músicas",
             filetypes=[
-                ("Arquivos de áudio", "*.mp3 *.wav *.ogg"),
+                ("Arquivos de mídia", "*.mp3 *.wav *.ogg *.mp4"),
                 ("Todos os arquivos", "*.*")
             ]
         )
@@ -322,6 +317,8 @@ class Aplicativo(ctk.CTk):
             if arquivo not in self.musicas:
                 self.musicas.append(arquivo)
 
+        
+        persistencia.salvar_musicas(self.musicas)
         self.atualizar_lista()
 
 
@@ -398,45 +395,30 @@ class Aplicativo(ctk.CTk):
 
     def reproduzir_musica(self):
 
-        if not self.musicas:
+        if not self.musicas or self.indice_atual == -1:
             return
 
         caminho = self.musicas[self.indice_atual]
-
         nome = os.path.basename(caminho)
 
         self.nome_musica.configure(text=nome)
         self.atualizar_lista()
 
-        if not self.audio_disponivel:
-            self.status.configure(
-                text="Instale o Pygame para reproduzir áudio"
-            )
-            return
-
         try:
-            pygame.mixer.music.load(caminho)
-            pygame.mixer.music.play()
+            reproducao.reproduzir(self.musicas, self.indice_atual)
 
-            arquivo = File(caminho)
-
-            if arquivo is not None and arquivo.info is not None:
-                self.duracao_musica = arquivo.info.length
-            else:
-                self.duracao_musica = 0
+            duracao = reproducao.player.get_length()
+            self.duracao_musica = duracao / 1000 if duracao > 0 else 0
 
             self.barra_progresso.set(0)
-            self.atualizar_progresso()
-
             self.pausada = False
             self.botao_pausar.configure(text="Ⅱ")
-
             self.status.configure(text="Reproduzindo")
 
+            self.atualizar_progresso()
+
         except Exception as erro:
-            self.status.configure(
-                text="Não foi possível reproduzir o arquivo"
-            )
+            self.status.configure(text="Erro na reprodução")
             print("Erro de reprodução:", erro)
 
 
@@ -448,27 +430,22 @@ class Aplicativo(ctk.CTk):
         if not self.musicas or self.indice_atual == -1:
             return
 
-        if not self.audio_disponivel:
-            self.status.configure(
-                text="Áudio indisponível"
-            )
-            return
-
         if self.pausada:
-
-            pygame.mixer.music.unpause()
+            reproducao.player.play()
             self.pausada = False
 
             self.botao_pausar.configure(text="Ⅱ")
             self.status.configure(text="Reproduzindo")
 
-        else:
-
-            pygame.mixer.music.pause()
+        elif reproducao.player.is_playing():
+            reproducao.player.pause()
             self.pausada = True
 
             self.botao_pausar.configure(text="▶")
             self.status.configure(text="Pausado")
+
+        else:
+            self.reproduzir_musica()
 
 
     # ======================================================
@@ -513,8 +490,7 @@ class Aplicativo(ctk.CTk):
 
         indice_removido = self.indice_atual
 
-        if self.audio_disponivel:
-            pygame.mixer.music.stop()
+        reproducao.parar()
 
         self.musicas.pop(indice_removido)
 
@@ -538,6 +514,7 @@ class Aplicativo(ctk.CTk):
             )
             self.reproduzir_musica()
 
+        persistencia.salvar_musicas(self.musicas)
         self.atualizar_lista()
 
 
@@ -557,6 +534,8 @@ class Aplicativo(ctk.CTk):
         )
 
         self.indice_atual -= 1
+
+        persistencia.salvar_musicas(self.musicas)
         self.atualizar_lista()
 
 
@@ -579,35 +558,46 @@ class Aplicativo(ctk.CTk):
         )
 
         self.indice_atual += 1
+
+        persistencia.salvar_musicas(self.musicas)
         self.atualizar_lista()
 
     # ======================================================
     # ATUALIZAR PROGRESSO DA BARRA
 
     def atualizar_progresso(self):
-            if not self.audio_disponivel:
-                return
 
-            if pygame.mixer.music.get_busy():
-                tempo = pygame.mixer.music.get_pos() / 1000
+        if reproducao.player.get_state() == reproducao.vlc.State.Ended:
+            self.indice_atual = reproducao.proxima_musica(
+                self.musicas, self.indice_atual
+            )
 
-                # Atualiza a barra (valor entre 0 e 1)
-                if self.duracao_musica > 0:
-                    progresso = tempo / self.duracao_musica
-                    progresso = min(progresso, 1)
+            caminho = self.musicas[self.indice_atual]
+            self.nome_musica.configure(text=os.path.basename(caminho))
+            self.atualizar_lista()
 
-                    self.barra_progresso.set(progresso)
+        tempo_ms = reproducao.player.get_time()
+        duracao_ms = reproducao.player.get_length()
 
-                minutos = int(tempo // 60)
-                segundos = int(tempo % 60)
+        if tempo_ms >= 0 and duracao_ms > 0:
 
-                self.tempo_atual.configure(
-                    text=f"{minutos:02}:{segundos:02}"
-                )
+            tempo = tempo_ms / 1000
+            self.duracao_musica = duracao_ms / 1000
 
-            self.after(500, self.atualizar_progresso)
+            progresso = tempo / self.duracao_musica
+            self.barra_progresso.set(min(progresso, 1))
+
+            minutos = int(tempo // 60)
+            segundos = int(tempo % 60)
+
+            self.tempo_atual.configure(
+                text=f"{minutos:02}:{segundos:02}"
+            )
+
+        self.after(500, self.atualizar_progresso)
 # ==========================================================
 # INICIAR APLICATIVO
 
-janela = Aplicativo()
-janela.mainloop()
+if __name__ == "__main__":
+    janela = Aplicativo()
+    janela.mainloop()

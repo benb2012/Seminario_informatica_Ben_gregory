@@ -14,18 +14,19 @@
 # TODO: Retornar a lista carregada.
 
 
+
+    
 import json
 
-    
-    
 def salvar_musicas(lista):
     with open("playlist.json", "w", encoding="utf-8") as arquivo:
-           json.dump(lista, arquivo, indent=4)
-           
-def carregar_musicas(lista):
+        json.dump(lista, arquivo, indent=4)
 
+
+def carregar_musicas():
     try:
         with open("playlist.json", "r", encoding="utf-8") as arquivo:
             return json.load(arquivo)
+
     except FileNotFoundError:
-        return [] 
+        return []

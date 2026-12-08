@@ -16,7 +16,7 @@
 
     <?define SourceDir = "." ?>
 
-    <?define Platform= "x86" ?>
+    <?define Platform= "x64" ?>
 
     <?if $(var.Platform) = "x86" ?>
         <?define Win64 = "no" ?>
