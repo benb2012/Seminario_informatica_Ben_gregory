@@ -1,22 +1,3 @@
-# reproducao.py
-
-# TODO: Importar a biblioteca de reprodução de mídia.
-
-
-# TODO: Inicializar o reprodutor.
-
-
-# TODO: Criar uma função para reproduzir a música selecionada.
-
-
-# TODO: Criar uma função para pausar ou continuar a música.
-
-
-# TODO: Criar uma função para parar a reprodução.
-
-
-# TODO: Criar uma função para avançar para a próxima música.
-# TODO: Respeitar o limite da lista e retornar ao início quando necessário.
 
 
 import os
@@ -48,6 +29,7 @@ os.environ["PYTHON_VLC_MODULE_PATH"] = str(PASTA_PLUGINS)
 os.environ["VLC_PLUGIN_PATH"] = str(PASTA_PLUGINS)
 
 # Importar o VLC
+
 import vlc
 
 instancia = vlc.Instance()
@@ -55,13 +37,10 @@ player = instancia.media_player_new()
 
 
 
-# TODO: Criar uma função para reproduzir a música selecionada.
 
 
-# midia = instancia.media_new(caminho)
-# player.set_media(midia)
 
-
+# Reproduzir uma música
 def reproduzir(lista, indice):
     if not lista or indice < 0 or indice >= len(lista):
         return
@@ -71,14 +50,17 @@ def reproduzir(lista, indice):
     player.play()
 
 
+# Pausar ou continuar a reprodução
 def pausar_reproduzir():
     player.pause()
 
 
+# Parar a reprodução
 def parar():
     player.stop()
 
 
+# Avançar para a próxima música
 def proxima_musica(lista, indice):
     if not lista:
         return indice

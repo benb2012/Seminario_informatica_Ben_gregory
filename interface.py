@@ -3,6 +3,7 @@ from tkinter import filedialog
 import os
 import reproducao
 import persistencia
+import musicas
 
 # O Pygame será opcional.
 # Assim, o programa não fecha se ele não estiver instalado.
@@ -314,8 +315,7 @@ class Aplicativo(ctk.CTk):
         )
 
         for arquivo in arquivos:
-            if arquivo not in self.musicas:
-                self.musicas.append(arquivo)
+            musicas.addmusica_lista(self.musicas, arquivo)
 
         
         persistencia.salvar_musicas(self.musicas)
@@ -492,7 +492,7 @@ class Aplicativo(ctk.CTk):
 
         reproducao.parar()
 
-        self.musicas.pop(indice_removido)
+        musicas.remover_musica(self.musicas, indice_removido)
 
         self.pausada = False
 
@@ -526,13 +526,7 @@ class Aplicativo(ctk.CTk):
         if self.indice_atual <= 0:
             return
 
-        indice = self.indice_atual
-
-        self.musicas[indice], self.musicas[indice - 1] = (
-            self.musicas[indice - 1],
-            self.musicas[indice]
-        )
-
+        musicas.mover_cima(self.musicas, self.indice_atual)
         self.indice_atual -= 1
 
         persistencia.salvar_musicas(self.musicas)
@@ -550,15 +544,9 @@ class Aplicativo(ctk.CTk):
         if self.indice_atual >= len(self.musicas) - 1:
             return
 
-        indice = self.indice_atual
-
-        self.musicas[indice], self.musicas[indice + 1] = (
-            self.musicas[indice + 1],
-            self.musicas[indice]
-        )
-
+        musicas.mover_baixo(self.musicas, self.indice_atual)
         self.indice_atual += 1
-
+        
         persistencia.salvar_musicas(self.musicas)
         self.atualizar_lista()
 
